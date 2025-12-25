@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Bank account software </h2>
+    <h3>Create account</h3>
+    Name : <input type="text" id="name"><br><br>
+    DOB : <input type="date" id="dob"><br><br>
+    Mobile No : <input type="number" id="mobile" ><br><br>
+    Initial Amount : <input type="number" id="iamount"><br><br>
+    <button type="button" onclick="createAccount()">Create Account</button>
+    <hr>
+    <h3>Deposite Amount</h3>
+    <input type="number" id="deposite">
+    <button type="button" onclick="depositMoney()">Deposite</button>
+    <hr>
+    <span>Without Amount</span>
+    <input type="number" id="withdraw">
+    <button onclick="withdrawMoney()">withdraw</button>
+    <hr>
+    <button onclick="checkBlance()">CheckBlance</button>
+    <p id="output" style="color: green;"></p>
+
+    <script>
+        class bankAccount{
+            #balance; // # ka use private karne ke liye
+            constructor (owner , initialamount, mob,dob){
+                this.owner = owner;
+                this.#balance = initialamount
+                this.accountNo = Math.random()
+                this.Mob = mob
+                this.Dob = dob
+            }
+            getBalce(){
+                let s = `Account Holder Name :  ${this.owner}
+                 Your Mobile No = ${this.Mob} 
+                  Your Dob = ${this.Dob}
+                 Account No = ${this.accountNo}
+                 Your Initial Balance = ${this.#balance}`
+                return s
+            }
+            deposit(amount){
+                if(amount > 0){
+                    this.#balance  += amount;
+                    return ` this amount : ${amount} deposite successful`
+                }
+                return "km se kam 1 deposite kro"
+            }
+            withdraw(amount){
+                if(amount <= 0 || amount > this.#balance){
+                    return "Invalid case"
+                }
+                let s = this.#balance-amount;
+                this.#balance -= amount;
+                return s;
+
+            }
+            
+        }
+        function createAccount(){
+            let Name = document.getElementById("name").value 
+            let Dob = document.getElementById("dob").value
+            let Mobile = document.getElementById("mobile").value
+            let iamt = Number(document.getElementById("iamount").value)
+
+            amount = new bankAccount(Name,iamt,Mobile,Dob);
+            document.getElementById("output").innerText = "Account created successfully";
+        }
+        function depositMoney(){
+            let damt = Number(document.getElementById("deposite").value)
+            document.getElementById("output").innerText=amount. deposit(damt)
+        }
+        function withdrawMoney(){
+            let amt = Number(document.getElementById("deposite").value)
+            document.getElementById("output").innerText=amount. withdraw(amt)
+        }
+        function checkBlance(){
+            document.getElementById("output").innerText=amount.getBalce() 
+        }
+    </script>
+
+
+</body>
+</html>
